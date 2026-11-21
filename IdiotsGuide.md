@@ -12,7 +12,7 @@ This plugin does not crawl your site.
 It does not submit your entire sitemap repeatedly.
 It does not “optimise SEO”.
 
-It sends polite notifications and stops. Thats IT!!!!! to te dick who made that bloody APP THE 
+It sends polite notifications and stops. That's it.
 
 Step 1: Install the plugin
 

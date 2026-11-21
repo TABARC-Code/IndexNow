@@ -36,7 +36,7 @@ final class Admin {
 		check_admin_referer(self::NONCE);
 
 		$options = [
-			'key' => sanitize_text_field($_POST['key'] ?? ''),
+			'key' => sanitize_text_field(wp_unslash($_POST['key'] ?? '')),
 		];
 
 		update_option(self::OPTION_KEY, $options, false);

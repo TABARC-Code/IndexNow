@@ -2,7 +2,6 @@
 namespace IndexNow;
 
 use WP_REST_Response;
-// Gods its late I need bloody sleep
 if (!defined('ABSPATH')) {
 	exit;
 }
@@ -22,7 +21,9 @@ final class Rest {
 					'version' => INDEXNOW_VERSION,
 				], 200);
 			},
-			'permission_callback' => '__return_true',
+			'permission_callback' => function () {
+				return current_user_can('manage_options');
+			},
 		]);
 	}
 }
