@@ -35,8 +35,14 @@ final class Admin {
 
 		check_admin_referer(self::NONCE);
 
+		// IndexNow keys are 8 to 128 characters: letters, digits and dashes only.
+		$key = preg_replace('/[^A-Za-z0-9-]/', '', sanitize_text_field(wp_unslash($_POST['key'] ?? '')));
+		if (!is_string($key) || strlen($key) < 8 || strlen($key) > 128) {
+			return;
+		}
+
 		$options = [
-			'key' => sanitize_text_field(wp_unslash($_POST['key'] ?? '')),
+			'key' => $key,
 		];
 
 		update_option(self::OPTION_KEY, $options, false);
